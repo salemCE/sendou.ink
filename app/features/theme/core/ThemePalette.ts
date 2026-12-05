@@ -12,10 +12,10 @@ import { THEME_INPUT_LIMITS, themeInputSchema } from "~/utils/schema";
 export type ThemeInput = v.InferOutput<typeof themeInputSchema>;
 
 export const DEFAULT_THEME_INPUT: ThemeInput = {
-	baseHue: 284,
+	baseHue: 207,
 	baseChroma: 0.03,
-	accentHue: 0,
-	accentChroma: 0.26,
+	accentHue: 142,
+	accentChroma: 0.221,
 	bgLightness: THEME_INPUT_LIMITS.BG_LIGHTNESS_DEFAULT,
 	chatHue: null,
 	radiusBox: 3,
@@ -90,12 +90,12 @@ interface AccentSlot {
 }
 
 const ACCENT_SLOTS = [
-	{ lightness: 0.26, chromaMultiplier: 0.38 }, // dark --color-accent-low
-	{ lightness: 0.52, chromaMultiplier: 1.11 }, // dark --color-accent
-	{ lightness: 0.83, chromaMultiplier: 0.34, maxCuspLift: 0.92 }, // dark --color-accent-high
-	{ lightness: 0.88, chromaMultiplier: 0.25, maxCuspLift: 0.92 }, // light --color-accent-low
-	{ lightness: 0.53, chromaMultiplier: 1.09 }, // light --color-accent
-	{ lightness: 0.32, chromaMultiplier: 0.56 }, // light --color-accent-high
+	{ lightness: 0.43, chromaMultiplier: 0.38 }, // dark --color-accent-low
+	{ lightness: 0.52, chromaMultiplier: 0.90 }, // dark --color-accent
+	{ lightness: 0.83, chromaMultiplier: 0.39, maxCuspLift: 0.92 }, // dark --color-accent-high
+	{ lightness: 0.88, chromaMultiplier: 0.67, maxCuspLift: 0.92 }, // light --color-accent-low
+	{ lightness: 0.59, chromaMultiplier: 0.59 }, // light --color-accent
+	{ lightness: 0.32, chromaMultiplier: 0.49 }, // light --color-accent-high
 ] as const satisfies ReadonlyArray<AccentSlot>;
 
 /** Light mode --color-fill-accent when it is swapped to a bright fill with dark text */
@@ -103,8 +103,8 @@ const BRIGHT_FILL = {
 	minLightness: 0.8,
 	maxLightness: 0.92,
 	chromaMultiplier: 1.09,
-	/** How much more chroma the bright fill has to reach before it is preferred over the dark one */
-	minChromaGain: 1.25,
+	/** Hardcoded threshold for when the colors are too dull to be sufficiently vivid */
+	vividnessThreshold: 0.120,
 };
 
 /**
@@ -515,7 +515,7 @@ function buildLightFill({
 		direction: "lighter",
 	});
 
-	if (brightFill.c > darkFill.c * BRIGHT_FILL.minChromaGain) {
+	if (darkFill.c < BRIGHT_FILL.vividnessThreshold) {
 		return { color: brightFill, hasDarkText: true };
 	}
 
