@@ -98,7 +98,7 @@ Alternatively, keep the repository on a [Dev Drive](https://learn.microsoft.com/
    - End-to-End (E2E): Playwright
    - Unit/Integration: Vitest
 
-## AI Usage
+## AI usage
 
 Any code I contribute to this repository is ["brain-made"](https://brainmade.org/) and was not generated with an LLM. The extent to which I use an LLM is for debugging a section of code, but the final result is my own (I do not copy-and-paste the solution it gives me). I do think it is important to clarify this in this day-and-age so that people can make an informed decision about whether they would want to use or support your project. The beauty of open-source, after all, is that there is so much transparency, and you always have the choice to fork or support a different project if one project's policy does not fit your values.
 
