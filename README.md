@@ -1,61 +1,13 @@
-<center><img src="https://sendou-assets.nyc3.cdn.digitaloceanspaces.com/img/app-icon.png" style="border-radius:100%" width="200" height="200"></center>
+# <a href="https://sendou.ink" target="_blank" rel="noreferrer">sendou.ink</a> but worse
 
-<a href="https://sendou.ink" target="_blank" rel="noreferrer">sendou.ink</a> - a Splatoon platform with competitive focus
+Just my personal fork of sendou.ink where I customize it to my liking (note that I prefer minimal features and JavaScript, so expect this fork to have less functionality than the original repository by the time I'm done with it). I don't expect my fork to be usable to anyone aside from myself and I pretty much work on it only when I have the motivation. The most I'll ever do is self-host this for a LAN, I think. Feel free to poke around, of course.
 
-What differentiates sendou.ink from some other gaming platforms (e.g. tournament hosting platforms) is its 100% focus on Splatoon. This allows for more custom tailored experience around the game and the community. The wide range of distinct features make it possible to create seamless integrations between them further enriching the user experience beyond what external integrations would allow.
-
-Another key objective is to bridge the gap between casual and competitive players. For example, features like a gear build simulator can appeal not only to competitive players but also to those who simply want to enhance their gameplay without participating in tournaments. This allows sendou.ink to be useful for a wider audience but also provides a window to the competitive side of things for those that might be interested.
-
-<details>
-<summary>Screenshots</summary>
-
-<img src="desktop-bracket.png">
-<img src="mobile-analyzer.png">
-
-</details>
-
-<details>
-<summary>Selected features</summary>
-
-- Full tournament system
-   - Automatic bracket progression
-   - Single Elimination, Double Elimination, Round Robin, Swiss
-   - Splatoon specific maplists (picked by the organizer or teams)
-   - Counterpicking of different styles
-   - Automatic seeding tool
-   - Ranked tournaments allowing users to climb the leaderboard
-   - View streams of tournament (both participants and the cast)
-- Seasonal ladder system
-   - Join by yourself or with 1-3 of your mates, get a full group and challenge other teams
-   - View streams of ongoing matches
-   - Maplist generation based on given preferences
-   - Private notes
-- Map planner that lets you draw on maps and insert weapons
-- Map list generation tool
-- Win badges from tournaments, management tools for TOs
-- Calendar to find out upcoming events to play in
-- Event result reporting
-- Plus Server for top players "looking for group purposes" voting and suggestion tools.
-- User pages
-- User search
-- "LFG", make a post to find people to play with
-- Scrim scheduler
-- Form teams (featuring uploading profile and banner pictures)
-- Object Damage Calculator (how much does each weapon deal vs. different objects)
-- Build Analyzer (exact stats of your builds)
-- Add and search for videos by weapon, stage, player and more
-- Auth via Discord
-- Light and dark mode
-- Localization
-
-</details>
-
-## Running locally
+## How to run locally
 
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Node.js v24](https://nodejs.org/en) (see [.nvmrc](./.nvmrc) for the exact version)
+- [Node.js](https://nodejs.org/en) (see [.nvmrc](./.nvmrc) for the exact version)
 - [pnpm](https://pnpm.io/installation)
 
 Optionally [nvm](https://github.com/nvm-sh/nvm) can be convenient for managing multiple Node.js installs
@@ -134,14 +86,6 @@ Undo at any time with `Remove-MpPreference -ExclusionPath "..."`.
 
 Alternatively, keep the repository on a [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/). On a Dev Drive, Defender scans files asynchronously instead of blocking, so you keep most of the speedup without giving up scanning entirely.
 
-## Contributing
-
-- **Developers**: Read [Contributing](https://docs.sendou.ink/project/contributing/)
-- **Translation**: Read [Translation](https://docs.sendou.ink/dev/translation/)
-- **Article writing**: Read [Articles](https://docs.sendou.ink/guides/articles/)
-
-For developers reading the [Architecture](https://docs.sendou.ink/dev/architecture/) page is highly recommended to get up to the speed with how the project folder structure works and getting familiar with its concepts.
-
 ## Tech stack
 
 - **Language**: TypeScript
@@ -153,3 +97,9 @@ For developers reading the [Architecture](https://docs.sendou.ink/dev/architectu
 - **Testing**:
    - End-to-End (E2E): Playwright
    - Unit/Integration: Vitest
+
+## AI Usage
+
+Any code I contribute to this repository is ["brain-made"](https://brainmade.org/) and was not generated with an LLM. The extent to which I use an LLM is for debugging a section of code, but the final result is my own (I do not copy-and-paste the solution it gives me). I do think it is important to clarify this in this day-and-age so that people can make an informed decision about whether they would want to use or support your project. The beauty of open-source, after all, is that there is so much transparency, and you always have the choice to fork or support a different project if one project's policy does not fit your values.
+
+This does not apply to any code inherited from the original repository when I forked it.
